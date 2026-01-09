@@ -1,0 +1,191 @@
+/* --- RESET --- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body{
+  margin: 0;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+}
+
+/* labels només per al codi */
+.code-label{ display:none; }
+
+/* colors del croquis */
+:root{
+  --blue:   #1f4ed8;
+  --pink:   #ff3ea8;
+  --cyan:   #00a9ff;
+  --green:  #00a651;
+  --orange: #ff9800;
+  --purple: #7e57c2;
+  --red:    #ff4b2b;
+  --maroon: #7b1b1b;
+
+  --frame: 3px;
+  --gap: 18px;
+  --pad: 18px;
+}
+
+/* MAIN */
+.main-total{
+  min-height: 100vh;
+  padding: var(--gap);
+  border: var(--frame) solid var(--maroon);
+}
+
+/* layout horitzontal */
+.layout{
+  height: calc(100vh - (var(--gap) * 2));
+  display: flex;
+  gap: var(--gap);
+}
+
+/* =========================
+   Columnes estretes (NO canviar composició)
+========================= */
+.section-col{
+  flex: 0 0 110px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: transparent;
+  border: var(--frame) solid currentColor;
+}
+
+.col-bottom{
+  display: grid;
+  place-items: center;
+  padding-bottom: 6px;
+}
+
+.col-card{
+  width: 72%;
+  min-height: 170px;
+  border: var(--frame) solid currentColor;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: transparent;
+}
+
+/* text vertical visible (negre) */
+.vertical-text{
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+}
+
+/* colors per secció (estretes) */
+.about{ color: var(--blue); }
+.formacio{ color: var(--pink); }
+.experiencia{ color: var(--cyan); }
+.conocimientos{ color: var(--green); }
+.reconocimientos{ color: var(--orange); }
+.idiomas{ color: var(--purple); }
+
+/* =========================
+   Columna gran CONTACTO (taronja-vermell)
+========================= */
+.contacto-big{
+  flex: 1 1 auto;
+  border: var(--frame) solid var(--red);
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  background: transparent;
+}
+
+/* header */
+.con-header{
+  border: var(--frame) solid var(--red);
+  padding: 14px;
+  text-align: center;
+  background: transparent;
+}
+
+.con-header h2{
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.con-sub{
+  margin: 6px 0 0 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--red);
+  font-size: 20px;
+}
+
+/* TXT3 */
+.con-txt3{
+  border: var(--frame) solid var(--red);
+  padding: 14px 16px;
+  background: transparent;
+}
+
+.con-txt3 p{
+  margin: 0;
+  font-size: 16px;
+}
+
+/* LLISTAT5 */
+.con-llistat5{
+  border: var(--frame) solid var(--red);
+  padding: 18px;
+  background: transparent;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+
+.con-list p{
+  margin: 0;
+  line-height: 1.35;
+  font-size: 16px;
+}
+
+/* TXT4 */
+.con-txt4{
+  border: var(--frame) solid var(--red);
+  padding: 14px 16px;
+  background: transparent;
+}
+
+.con-txt4 p{
+  margin: 0;
+  font-size: 16px;
+}
+
+/* footer visible */
+.con-footer{
+  margin-top: auto;
+  text-align: center;
+  padding-top: 6px;
+}
+
+.con-footer p{
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--red);
+  font-size: 18px;
+}
+
+/* responsive */
+@media (max-width: 1100px){
+  .section-col{ flex-basis: 90px; }
+  .vertical-text{ font-size: 14px; }
+  .con-header h2{ font-size: 18px; }
+  .con-sub{ font-size: 18px; }
+}
